@@ -6,16 +6,16 @@ A lightweight, dedicated retro-emulation build running **AcidBottle's Amiga 1200
 
 ## Build Overview & Gallery
 
-| Raspberry Pi Zero 2 W Setup | Wonder Boy Title Screen | Area 1-1 Action (Stone Axe) |
+| Raspberry Pi Zero 2 W Wiring | Recalbox Amiga 1200 Carousel | Wonder Boy Area 1-1 Action |
 | :---: | :---: | :---: |
-| ![Hardware Setup](photos/01-hardware-setup.jpg) | ![Wonder Boy Title Screen](photos/07-title-screen.jpg) | ![Wonder Boy Gameplay](photos/09-gameplay-axe.jpg) |
+| ![Hardware Wiring Close-Up](photos/00-hardware-wiring.jpg) | ![Hardware Setup and Carousel](photos/01-hardware-setup.jpg) | ![Wonder Boy Gameplay](photos/09-gameplay-axe.jpg) |
 
 ---
 
 ## Hardware Bill of Materials
 
 * **Board.** Raspberry Pi Zero 2 W.
-* **Storage.** 16 GB+ microSD card.
+* **Storage.** 16 GB+ microSD card (128 GB microSD shown in build).
 * **Power Supply.** 5V 2.5A micro-USB power supply.
 * **Display.** Portable HDMI monitor + mini-HDMI to HDMI cable *(connected to the mini-HDMI port closest to the `PWR IN` port)*.
 * **Input.** Standard USB keyboard + micro-USB OTG hub/adapter *(connected to the middle micro-USB data port)*.
@@ -74,10 +74,12 @@ E:\
 
 ## Step-by-Step Recalbox Configuration Walkthrough
 
-### 1. Hardware Boot & System Carousel
-Connect the micro-USB power supply, mini-HDMI cable, and OTG USB hub with your keyboard, then power on the Raspberry Pi Zero 2 W. Once Recalbox 10.1.2 boots, navigate the system carousel to **Commodore AMIGA 1200** (`1 GAME AVAILABLE`).
+### 1. Hardware Wiring & System Carousel
+Connect the 5V micro-USB power supply to `PWR IN`, the micro-USB OTG hub with your USB keyboard to the middle `USB` data port, and the mini-HDMI cable to the `HDMI` port. Once Recalbox 10.1.2 boots, navigate the system carousel to **Commodore AMIGA 1200** (`1 GAME AVAILABLE`).
 
-![Hardware Setup and Amiga 1200 Carousel](photos/01-hardware-setup.jpg)
+| Overhead Board & Port Connections | Full Desk Setup & Amiga 1200 Carousel |
+| :---: | :---: |
+| ![Hardware Wiring Close-Up](photos/00-hardware-wiring.jpg) | ![Hardware Setup and Amiga 1200 Carousel](photos/01-hardware-setup.jpg) |
 
 ### 2. Verifying Core & Controller Settings
 Press **`Enter`** (`START`) to open the Recalbox Main Menu. On a keyboard-only setup, Recalbox handles keyboard mappings directly through RetroArch rather than pairing a gamepad in **CONTROLLER SETTINGS**.
@@ -130,10 +132,12 @@ To prevent microSD card corruption, always shut down cleanly before disconnectin
 
 1. Press **`Esc`** (or **`F12 + Enter`**) to exit the game back to Recalbox.
 2. Press **`Enter`** (`START`) to open the Main Menu and highlight **QUIT**.
-3. Select **QUIT > SHUTDOWN SYSTEM > YES**.
+3. Highlight **SHUTDOWN RECALBOX** and press **`A`** (confirm **YES** if prompted).
 4. Wait 10–15 seconds until the monitor goes black and the Pi Zero 2 W's green ACT LED stops blinking before unplugging the 5V micro-USB power supply.
 
-![Recalbox Safe Shutdown Menu](photos/10-safe-shutdown.jpg)
+| Main Menu: Quit | Confirm Shutdown Recalbox |
+| :---: | :---: |
+| ![Recalbox Main Menu Quit](photos/10-safe-shutdown.jpg) | ![Shutdown Recalbox Confirmation](photos/11-shutdown-confirm.jpg) |
 
 ---
 
@@ -158,5 +162,6 @@ This project's documentation and build notes are licensed under the [MIT License
 
 | Version | Date | Author | Summary of Changes |
 | :--- | :--- | :--- | :--- |
+| **1.2.0** | 2026-12-21 | [Christina Austin](https://github.com/cnaustin) | Added overhead Raspberry Pi Zero 2 W wiring photo (`00-hardware-wiring.jpg`) and `SHUTDOWN RECALBOX` confirmation screenshot (`11-shutdown-confirm.jpg`) to complete the 12-photo visual walkthrough. |
 | **1.1.0** | 2026-12-21 | [Christina Austin](https://github.com/cnaustin) | Added 10-photo visual setup, configuration, gameplay, and shutdown gallery in `photos/` and added the MIT `LICENSE` file. |
 | **1.0.0** | 2026-12-21 | [Christina Austin](https://github.com/cnaustin) | Initial build and documentation: configured Raspberry Pi Zero 2 W with Recalbox 10.1.2, extracted licensed Cloanto Kickstart 3.1 (`kick40068.A1200` + `rom.key`) via BlueStacks 5 (Nougat 32-bit), verified `libretro/uae4arm` playback for `wonderboy_final_v1_2_1.adf`, and documented USB keyboard mappings and safe shutdown steps. |
