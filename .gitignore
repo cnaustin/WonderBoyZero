@@ -1,0 +1,32 @@
+# Copyrighted Amiga Kickstart ROMs & Decryption Keys
+*.rom
+*.ROM
+*.key
+*.KEY
+*.bin
+*.BIN
+*.rtb
+*.RTB
+kick*
+KICK*
+
+# Amiga Disk Images & Archives
+*.adf
+*.ADF
+*.ipf
+*.IPF
+*.lha
+*.LHA
+*.zip
+*.ZIP
+*.7z
+
+# Recalbox / RetroArch Save States & SRAM
+*.srm
+*.state*
+*.nv
+
+# Windows OS & Editor Artifacts
+Thumbs.db
+desktop.ini
+.DS_Store
