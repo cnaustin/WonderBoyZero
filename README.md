@@ -4,13 +4,21 @@ A lightweight, dedicated retro-emulation build running **AcidBottle's Amiga 1200
 
 ---
 
+## Build Overview & Gallery
+
+| Raspberry Pi Zero 2 W Setup | Wonder Boy Title Screen | Area 1-1 Action (Stone Axe) |
+| :---: | :---: | :---: |
+| ![Hardware Setup](photos/01-hardware-setup.jpg) | ![Wonder Boy Title Screen](photos/07-title-screen.jpg) | ![Wonder Boy Gameplay](photos/09-gameplay-axe.jpg) |
+
+---
+
 ## Hardware Bill of Materials
 
 * **Board.** Raspberry Pi Zero 2 W.
 * **Storage.** 16 GB+ microSD card.
 * **Power Supply.** 5V 2.5A micro-USB power supply.
-* **Display.** HDMI monitor + mini-HDMI to HDMI cable *(connect to the mini-HDMI port closest to the `PWR IN` port)*.
-* **Input.** Standard USB keyboard + micro-USB OTG adapter *(connect to the middle micro-USB data port)*.
+* **Display.** Portable HDMI monitor + mini-HDMI to HDMI cable *(connected to the mini-HDMI port closest to the `PWR IN` port)*.
+* **Input.** Standard USB keyboard + micro-USB OTG hub/adapter *(connected to the middle micro-USB data port)*.
 
 ---
 
@@ -64,6 +72,35 @@ E:\
 
 ---
 
+## Step-by-Step Recalbox Configuration Walkthrough
+
+### 1. Hardware Boot & System Carousel
+Connect the micro-USB power supply, mini-HDMI cable, and OTG USB hub with your keyboard, then power on the Raspberry Pi Zero 2 W. Once Recalbox 10.1.2 boots, navigate the system carousel to **Commodore AMIGA 1200** (`1 GAME AVAILABLE`).
+
+![Hardware Setup and Amiga 1200 Carousel](photos/01-hardware-setup.jpg)
+
+### 2. Verifying Core & Controller Settings
+Press **`Enter`** (`START`) to open the Recalbox Main Menu. On a keyboard-only setup, Recalbox handles keyboard mappings directly through RetroArch rather than pairing a gamepad in **CONTROLLER SETTINGS**.
+
+| Main Menu: Controller Settings | Main Menu: Advanced Settings |
+| :---: | :---: |
+| ![Controller Settings](photos/02-main-menu-controller.jpg) | ![Advanced Settings](photos/03-main-menu-advanced.jpg) |
+
+Open **ADVANCED SETTINGS > ADVANCED EMULATOR CONFIGURATION** and select **AMIGA AGA** to confirm the emulator is set to **`LIBRETRO UAE4ARM (DEFAULT)`**, which boots `.adf` images quickly at full speed on the Raspberry Pi Zero 2 W.
+
+| Advanced Emulator Configuration | Amiga AGA Core Selection | Amiga AGA Settings (`LIBRETRO UAE4ARM`) |
+| :---: | :---: | :---: |
+| ![Advanced Emulator Configuration](photos/04-advanced-emulator-config.jpg) | ![Amiga AGA System List](photos/05-amiga-aga-list.jpg) | ![Amiga AGA Core Settings](photos/06-amiga-aga-settings.jpg) |
+
+### 3. Launching & Playing Wonder Boy
+Return to **Commodore AMIGA 1200**, select **`wonderboy_final_v1_2_1`**, and press **`A`** to launch. Once the **Wonder Boy** title screen appears, press **`Z`** to begin Area 1-1. Crack open the first giant spotted egg to equip your **stone axe**, then tap **`Z`** to throw axes at snails and enemies ahead.
+
+| Title Screen | Area 1-1 Start | Throwing the Stone Axe |
+| :---: | :---: | :---: |
+| ![Wonder Boy Title Screen](photos/07-title-screen.jpg) | ![Wonder Boy Area 1-1 Start](photos/08-gameplay-start.jpg) | ![Wonder Boy Throwing Axe](photos/09-gameplay-axe.jpg) |
+
+---
+
 ## Controls & Keyboard Mapping (Recalbox 10.1)
 
 In Recalbox 10.1 on a keyboard-only setup, menu navigation keys differ from in-game RetroArch bindings:
@@ -84,7 +121,6 @@ In Recalbox 10.1 on a keyboard-only setup, menu navigation keys differ from in-g
 ### Gameplay & Troubleshooting Notes
 * **Starting Weapon.** Wonder Boy spawns unarmed at the beginning of Area 1-1 (`Z` only sprints). Crack open the first **giant spotted egg** by walking into or jumping on it to equip the **stone axe** before `Z` will throw projectiles.
 * **Avoid `Enter` In-Game.** In `libretro/uae4arm`, pressing `Enter` toggles **Mouse Emulation Mode**, which temporarily disables directional joystick movement until toggled off again.
-* **Emulator Core Selection.** `libretro/uae4arm` boots the `.adf` image in seconds and runs at full speed on the Raspberry Pi Zero 2 W. (`libretro/puae` works too, but defaults to cycle-accurate 1x floppy drive read speeds unless **Floppy Speed** is set to **Turbo** in Core Options.)
 
 ---
 
@@ -93,9 +129,17 @@ In Recalbox 10.1 on a keyboard-only setup, menu navigation keys differ from in-g
 To prevent microSD card corruption, always shut down cleanly before disconnecting power:
 
 1. Press **`Esc`** (or **`F12 + Enter`**) to exit the game back to Recalbox.
-2. Press **`Enter`** (`START`) to open the Main Menu.
+2. Press **`Enter`** (`START`) to open the Main Menu and highlight **QUIT**.
 3. Select **QUIT > SHUTDOWN SYSTEM > YES**.
 4. Wait 10–15 seconds until the monitor goes black and the Pi Zero 2 W's green ACT LED stops blinking before unplugging the 5V micro-USB power supply.
+
+![Recalbox Safe Shutdown Menu](photos/10-safe-shutdown.jpg)
+
+---
+
+## License
+
+This project's documentation and build notes are licensed under the [MIT License](LICENSE). Third-party software, firmware, and game assets remain the property of their respective copyright holders.
 
 ---
 
@@ -114,4 +158,5 @@ To prevent microSD card corruption, always shut down cleanly before disconnectin
 
 | Version | Date | Author | Summary of Changes |
 | :--- | :--- | :--- | :--- |
+| **1.1.0** | 2026-12-21 | [Christina Austin](https://github.com/cnaustin) | Added 10-photo visual setup, configuration, gameplay, and shutdown gallery in `photos/` and added the MIT `LICENSE` file. |
 | **1.0.0** | 2026-12-21 | [Christina Austin](https://github.com/cnaustin) | Initial build and documentation: configured Raspberry Pi Zero 2 W with Recalbox 10.1.2, extracted licensed Cloanto Kickstart 3.1 (`kick40068.A1200` + `rom.key`) via BlueStacks 5 (Nougat 32-bit), verified `libretro/uae4arm` playback for `wonderboy_final_v1_2_1.adf`, and documented USB keyboard mappings and safe shutdown steps. |
